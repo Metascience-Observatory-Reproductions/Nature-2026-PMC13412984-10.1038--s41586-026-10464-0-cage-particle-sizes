@@ -1,0 +1,9 @@
+run (cells of sheet Fig2d_cone-angle_size)	values	mode	hits	error
+run1_40deg_rows2-255	254	deep	0	None
+run2_20deg_rows2-273	272	default	0	None
+run3_13deg_rows2-273	272	default	0	None
+run4_13deg_rows274-327	54	deep	0	None
+run5_10deg_rows2-146	145	default	0	None
+run6_10deg_rows147-168	22	deep	0	None
+run7_8deg_rows2-108	107	deep	0	None
+run8_8deg_rows259-271	13	deep	0	None
