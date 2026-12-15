@@ -166,12 +166,32 @@ Fig. 2d of Wang et al. 2026 (CC BY 4.0), with the workbook values drawn on top.
 10. **Transcription.** The screen's 150 values equal this transcription of E169:E318 (check 26).
 11. **Repeats.** 117 of 901 distinct three-decimal values occur more than once. No run longer than 2 cells repeats elsewhere in the sheet (check 27).
 
+## Fig. 4g: cage intensities are fixed multiples of the 40nm-GEM intensities (`python checks_fig4g.py`)
+
+This observation involves no random number generator. It concerns another sheet of the same workbook, `Fig4g_GFP-intensity`, which lists per-particle GFP intensities for three experiments, each with a 40nmGEMs column and two cage columns (C3-B-α13, C3-B-α10).
+
+In every experiment, each cage cell equals the 40nmGEMs cell of the same sheet row times one constant. The cells hold numbers, not formulas.
+
+| experiment | 40nmGEMs cells | C3-B-α13 cells | α13 / GEM, every row | C3-B-α10 cells | α10 / GEM, every row |
+|---|---|---|---|---|---|
+| Exp1 (columns A-C) | 100 | 84 | 2.39 | 97 | 2.81 |
+| Exp2 (columns E-G) | 101 | 95 | 1.828 | 97 | 2.16 |
+| Exp3 (columns I-K) | 128 | 105 | 2.133 | 117 | 2.51 |
+
+All 595 cage cells follow this rule (ratio equal to the constant to nine decimals). Example, sheet row 6: GEM 364, α13 869.96 = 364 × 2.39, α10 1022.84 = 364 × 2.81.
+
+The paper presents these as separate measurements of different particles. Results, on the comparison with 40nm-GEMs (Fig. 4g): "an increase in GFP mean intensity was observed for both cages, consistent with their larger number of subunits". Methods: "the mean intensity and the x,y location of each particle were measured." and "Thereafter, the background subtracted GFP mean intensity was calculated for each particle. The median value of all the quantified particles was denoted for each type of particle in individual experiment, and the fold change of particle intensity was calculated by normalizing the median value of de novo cages to 40nm-GEMs."
+
+The Fig. 4 legend gives "40nm-GEMs: n=329; C2-B-α13 cages: n=358; C2-B-α10 cages: n=235". The sheet holds 329 GEM cells (100 + 101 + 128), 284 α13 cells and 311 α10 cells, so the GEM count agrees with the legend and the two cage counts do not.
+
+Independently measured particles of three kinds would not be proportional row by row. The sheet's cage columns therefore carry no information beyond the GEM column and six constants. We do not know how the columns were made; a normalisation step applied to the wrong column is one possibility.
+
 ## Not explained
 
 - **The other whole numbers:** D274:D327 (54 cells), E147:E168 (22) and F259:F271 (13). They are the same kind of cell as the blocks, but no recipe reproduces them. A CPU `rngdetect` 0.6.1 screen of each run, every generator and seed of its index, found no match (`screen/SUMMARY.tsv`). Their means and SDs are in checks 7-8.
 - **The three-decimal values** (1,050 cells in five runs): the same screen found no match. Three of the eight runs (20°, 13° and 10° three-decimal values) were screened in the default mode because the deep mode exceeded its 600 s limit.
 - **The floor of 1 − 1.55 × SD** on the factor of the 13° and 8° blocks is a fitted value (check 5). The 13° and 8° constants are fitted too, and how they were chosen is not known. Only the 10° constants match a statistic in the sheet.
-- **Other sheets.** The screen read all five sheets of the workbook (2,032 number sequences) and reported only the 10° block.
+- **Other sheets.** The screen read all five sheets of the workbook (2,032 number sequences) and reported only the 10° block. The Fig. 4g sheet has the non-random pattern described above; the Fig. 4a, 4h and 4i sheets were not examined beyond the screen.
 
 ## Open checks
 
@@ -233,6 +253,9 @@ cover the rest of the reproduction.
 | `figure_comparison.csv` | recomputed and published medians and box ends per cone angle |
 | `overlays/figure_2d_overlay.png` | Fig. 2d as published, and with the workbook values drawn on top |
 | `screen/` | the eight runs of cells not reproduced (`run*.csv`, one per file), the CPU `rngdetect` screen output for each (`out_run*/`), and `SUMMARY.tsv` |
+| `PMC13412984-fig4g-gfp-intensity.csv` | the nine per-particle columns of sheet `Fig4g_GFP-intensity` (stored values) with their sheet row |
+| `transcribe_fig4g.py` | rebuilds that CSV from the workbook in `sources/` (needs openpyxl) |
+| `checks_fig4g.py` | the Fig. 4g row-by-row ratios; fails unless every cage cell is a fixed multiple of its GEM cell |
 | `requirements.txt` | `numpy`, `pymupdf`, `matplotlib` |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, and the `compare.csv` they write |
 
@@ -242,6 +265,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python checks_fig4g.py
 python make_overlays.py
 cd rngdetect_replay_kit && python replay.py
 ```
